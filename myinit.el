@@ -890,7 +890,7 @@ Zero prefix: select current line. Negative prefix: select up N lines."
   (when (and (eq major-mode 'python-mode)
              (buffer-file-name))
     (shell-command
-     (format "/usr/local/bin/ruff check --fix %s"
+     (format "/usr/local/bin/ruff check --line-length=79 --fix %s"
              (shell-quote-argument (buffer-file-name))))
     (revert-buffer t t t)))
 
